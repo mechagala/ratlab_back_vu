@@ -4,7 +4,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-@shared_task(name="core.tasks.experiment_tasks.process_experiment_task" ,bind=True, max_retries=3)
+@shared_task(name="core.tasks.experiment_tasks.process_experiment_task", bind=True, max_retries=3)
 def process_experiment_task(self, experiment_id):
     """Tarea Celery limpia (solo orquesta servicios)"""
     from core.models import Experiment  # Importación local
