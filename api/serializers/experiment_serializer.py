@@ -29,12 +29,12 @@ class BaseExperimentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Experiment
         fields = ['id', 'name', 'mouse_name', 'date', 'status', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        read_only_fields = ['id', 'status', 'created_at']
 
 class ExperimentObjectSerializer(serializers.ModelSerializer):
     """Serializer para objetos de experimento (Object1/Object2)"""
     label_display = serializers.CharField(source='get_label_display', read_only=True)
-    time_object = serializers.FloatField(source='time')  # Renombrado a time_object
+    time_object = serializers.FloatField(source='time', read_only=True)
 
     class Meta:
         model = ExperimentObject
@@ -58,6 +58,7 @@ class ExperimentDetailSerializer(ExperimentSerializer):
         fields = ExperimentSerializer.Meta.fields + ['clips', 'total_exploration_time']
 
     def get_clips(self, obj):
+        from api.serializers.clip_serializer import ClipBasicSerializer  # Import local para evitar circular
         return ClipBasicSerializer(
             obj.clips.filter(valid=True),
             many=True,
@@ -73,7 +74,10 @@ class UploadExperimentSerializer(BaseExperimentSerializer):
     """Serializer específico para upload de experimentos"""
     class Meta(BaseExperimentSerializer.Meta):
         fields = BaseExperimentSerializer.Meta.fields + ['video_file']
-        extra_kwargs = {'video_file': {'required': True}}
+        extra_kwargs = {
+            'video_file': {'required': True},
+            # Eliminado el campo 'user' completamente
+        }
 
 class UpdateObjectLabelSerializer(serializers.Serializer, ExperimentObjectReferenceValidator):
     """Serializer para actualizar labels de objetos"""

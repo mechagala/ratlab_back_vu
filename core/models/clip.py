@@ -2,6 +2,7 @@ from django.db import models
 from core.models.experiment import Experiment
 from core.models.behavior import Behavior
 from core.models.experiment_object import ExperimentObject
+from django.core.exceptions import ValidationError
 
 class Clip(models.Model):
     experiment = models.ForeignKey(

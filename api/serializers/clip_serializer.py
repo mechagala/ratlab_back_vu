@@ -11,16 +11,12 @@ class BehaviorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Behavior
         fields = ['id', 'name', 'description']
-class BehaviorSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Behavior
-        fields = ['id', 'name', 'description']
 
 class ClipBasicSerializer(serializers.ModelSerializer):
     """Serializer mínimo para clips (usado en listados)"""
     behavior_name = serializers.CharField(source='behavior.name')
     object_label = serializers.CharField(source='experiment_object.label')
-    object_time = serializers.FloatField(source='experiment_object.time')
+    object_time = serializers.FloatField(source='experiment_object.time_object')
 
     class Meta:
         model = Clip
