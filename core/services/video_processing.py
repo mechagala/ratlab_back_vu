@@ -5,6 +5,7 @@ from django.core.files.storage import default_storage
 from django.core.files import File
 from django.apps import apps
 from typing import Dict, List, Optional
+from core.models import ExperimentObject
 
 logger = logging.getLogger(__name__)
 
@@ -270,7 +271,9 @@ class VideoProcessingService:
         Obtiene o crea un objeto de experimento.
         """
         try:
-            return experiment.objects.get(reference=reference)
+            return ExperimentObject.objects.get(
+                experiment=experiment, reference=reference
+            )
         except ExperimentObject.DoesNotExist:
             logger.info(f"Creando objeto {reference} para experimento {experiment.id}")
             Label = ExperimentObject.Label
