@@ -14,7 +14,7 @@ class ExperimentObject(models.Model):
     experiment = models.ForeignKey(
         Experiment,
         on_delete=models.CASCADE,
-        related_name='objects'
+        related_name='experiment_objects'
     )
     name = models.CharField(max_length=100)
     reference = models.IntegerField(

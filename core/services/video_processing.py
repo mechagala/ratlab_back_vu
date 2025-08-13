@@ -271,9 +271,7 @@ class VideoProcessingService:
         Obtiene o crea un objeto de experimento.
         """
         try:
-            return ExperimentObject.objects.get(
-                experiment=experiment, reference=reference
-            )
+            return experiment.experiment_objects.get(reference=reference)
         except ExperimentObject.DoesNotExist:
             logger.info(f"Creando objeto {reference} para experimento {experiment.id}")
             Label = ExperimentObject.Label

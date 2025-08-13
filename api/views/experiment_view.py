@@ -133,7 +133,7 @@ class ExperimentListView(APIView):
     """Endpoint para listar experimentos (GET)"""
     def get(self, request):
         queryset = Experiment.objects.prefetch_related(
-            'objects', 'clips'
+            'experiment_objects', 'clips'
         ).order_by('-created_at')
 
         # Filtrado opcional

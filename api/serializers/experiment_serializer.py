@@ -44,7 +44,7 @@ class ExperimentObjectSerializer(serializers.ModelSerializer):
 class ExperimentSerializer(BaseExperimentSerializer):
     """Serializer para listado de experimentos"""
     status_display = serializers.CharField(source='get_status_display', read_only=True)
-    objects = ExperimentObjectSerializer(many=True, read_only=True)
+    objects = ExperimentObjectSerializer(source='experiment_objects', many=True, read_only=True)
 
     class Meta(BaseExperimentSerializer.Meta):
         fields = BaseExperimentSerializer.Meta.fields + ['status_display', 'objects']
